@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Archivo } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import Image from "next/image";
+import DynamicNavbar from "@/components/DynamicNavbar";
+import MobileBottomNav from "@/components/MobileBottomNav";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -28,21 +30,14 @@ export default function RootLayout({
   return (
     <html lang="nl">
       <body className={`${cormorant.variable} ${archivo.variable} antialiased font-body bg-background text-foreground`}>
-        <nav className="flex justify-between items-center px-8 py-5 bg-[#3B100F] border-b border-[#3B100F] sticky top-0 z-50 shadow-md">
-          <Link href="/" className="font-headline text-3xl font-bold text-white flex items-center gap-3 hover:text-gold transition-colors">
-            <Image src="/logo-v2.png" alt="Logo" width={40} height={40} className="object-contain" />
-            Restaurant Gojo
-          </Link>
-          <div className="hidden md:flex space-x-8 items-center">
-            <Link href="/menu" className="text-xs tracking-[3px] uppercase font-body font-medium text-off-white hover:text-gold transition-colors duration-200">Menu</Link>
-            <Link href="/vacatures" className="text-xs tracking-[3px] uppercase font-body font-medium text-off-white hover:text-gold transition-colors duration-200">Vacatures</Link>
-            <Link href="/reserveren" className="text-xs tracking-[3px] uppercase font-body font-bold text-white bg-gold px-6 py-3 rounded-md hover:bg-[#2A0B0A] transition-colors duration-300 shadow-lg">Reserveren</Link>
-          </div>
-        </nav>
+        <DynamicNavbar />
         {children}
         
+        {/* Sticky Mobile Nav */}
+        <MobileBottomNav />
+
         {/* Global Footer */}
-        <footer className="bg-black text-white py-12 border-t border-gold/20">
+        <footer className="bg-foreground text-white py-12 border-t border-gold/20">
           <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
             <div>
               <h4 className="font-headline text-2xl text-gold mb-4">Restaurant Gojo</h4>

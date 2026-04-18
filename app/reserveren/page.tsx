@@ -132,7 +132,7 @@ export default function Reservations() {
             
             <div className="pt-2">
               <label className="block font-body font-semibold text-text mb-2">Speciale Verzoeken / Dieetwensen</label>
-              <textarea name="specialRequests" rows={3} placeholder="Bijv. Een kinderstoel nodig of glutenvrije injera" className="w-full border border-gray-200 p-3 rounded outline-none focus:border-gold transition-colors"></textarea>
+              <textarea name="specialRequests" rows={3} placeholder="" className="w-full border border-gray-200 p-3 rounded outline-none focus:border-gold transition-colors"></textarea>
             </div>
             
             {status === "error" && (

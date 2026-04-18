@@ -1,203 +1,257 @@
 import Link from "next/link";
 import Image from "next/image";
-
-const visualReviews = [
-  "hf_20260410_104907_1591dbf1-5b08-44bb-8d84-90b593863df4 (1).png",
-  "hf_20260410_104926_f8abff01-3c32-4423-a071-7be6e7378744 (1).png",
-  "hf_20260410_104953_a34698c7-c226-4625-849b-ab801f6b4159 (1).png",
-  "hf_20260410_105006_29a8fd84-cac3-42fc-a17b-82d1a39c388c (1).png",
-  "hf_20260410_105022_c8d1cdf3-78c1-472a-a16b-aa3b8c891860 (2).png",
-  "hf_20260410_105115_0bb4298a-aeba-48ad-bdf0-b6cd20a62c32 (1).png"
-];
-
-const googleReviews = [
-  {
-    name: "Milan van Wincoop",
-    text: "Ik ben zo erg verrast! Hiervoor had ik nog nooit ethiopisch gegeten, maar ik heb zo mega genoten dat ik hier zeker terug ga komen! Aanrader om voor zo’n mixed dishes gerecht te gaan...",
-    rating: 5
-  },
-  {
-    name: "Hanneke vanDam",
-    text: "Heel lekker eten en een gemoedelijke sfeer. Wij hadden een mix van groenten & vlees en dat was zeer smaakvol en zéker genoeg. Daarna kregen wij traditionele Ethiopische koffie aangeboden.",
-    rating: 5
-  },
-  {
-    name: "Nicolien Koetsier",
-    text: "Authentiek Ethiopisch restaurant met heerlijk eten en fantastische ambiance. Na het eten een demonstratie gekregen van traditionele koffie maken. Zeker een aanrader!",
-    rating: 5
-  }
-];
+import AnimatedText from "@/components/AnimatedText";
+import ImageSlider from "@/components/ImageSlider";
+import ReviewsMarquee from "@/components/ReviewsMarquee";
+import ExpandVideoScroll from "@/components/ExpandVideoScroll";
+import ParallaxImage from "@/components/ParallaxImage";
+import FeatureSlider from "@/components/FeatureSlider";
 
 export default function Home() {
   return (
     <main className="flex flex-col min-h-screen bg-background">
       {/* 1. Hero Section */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        <div 
-          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat bg-[url('/header-mobile.png')] md:bg-[url('/header-desktop.png')]"
+        <div
+          className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat bg-[url('/MOBILE.png')] md:bg-[url('/DEKSTOP.png')]"
         >
-          <div className="absolute inset-0 bg-black/60 bg-gradient-to-t from-black/80 to-black/30"></div>
+          <div className="absolute inset-0 bg-black/45 bg-gradient-to-t from-black/70 to-black/20"></div>
         </div>
 
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto mt-10">
-          <p className="text-gold text-sm md:text-base tracking-[4px] uppercase font-body font-medium mb-4 shadow-black drop-shadow-md">
-            Welkom bij
+        {/* Editorial Magazine Layout Container */}
+        <div className="relative z-10 w-full flex flex-col items-center justify-center px-4 pt-4 md:pt-0 gap-0 -translate-y-4 md:-translate-y-12">
+
+          <AnimatedText
+            text="WELKOM"
+            el="h1"
+            className="font-headline font-light tracking-[-0.02em] text-[clamp(54px,8vw,120px)] leading-[0.95] text-[#FFF6E5] text-center drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)]"
+          />
+
+          {/* Label Container (Between the major headlines) */}
+          <div className="w-full max-w-[1200px] flex flex-col md:flex-row justify-between items-center md:my-0 md:-mt-6 md:-mb-4 px-4 md:px-12 z-20 my-2">
+            {/* Added mr-[-0.3em] to counteract the tracking for perfect physical centering */}
+            <span className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] mr-[-0.3em] md:mr-0 font-normal text-[#e3ece4]/90 text-center md:text-left drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              ETHIOPISCH RESTAURANT
+            </span>
+            <span className="hidden md:block text-[10px] md:text-[11px] uppercase tracking-[0.3em] font-normal text-[#e3ece4]/90 text-center md:text-right drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              OPGERICHT MET LIEFDE
+            </span>
+          </div>
+
+          <AnimatedText
+            text="BIJ GOJO"
+            el="h1"
+            className="font-headline font-light tracking-[-0.02em] text-[clamp(54px,8vw,120px)] leading-[0.95] text-[#FFF6E5] text-center drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)] md:mt-0"
+          />
+
+          {/* Mobile only Label underneath DIE BLIJVEN */}
+          <div className="md:hidden w-full flex justify-center mt-2 px-4 z-20">
+            <span className="text-[10px] md:text-[11px] uppercase tracking-[0.3em] font-normal text-[#e3ece4]/90 text-center drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              OPGERICHT MET LIEFDE
+            </span>
+          </div>
+
+        </div>
+
+        {/* Mobile Bottom Body Text (Absolute bottom positioned) */}
+        <div className="md:hidden absolute bottom-6 left-0 w-full px-6 text-center flex justify-center z-20">
+          <p className="font-body text-[13px] font-light leading-[1.6] text-white/90 max-w-[280px]">
+            Bij Gojo is elk gerecht een eerbetoon aan eeuwenoude tradities. We brengen de warmte van Ethiopische gastvrijheid, de rijkdom van authentieke smaken en de ziel van een thuis samen, midden in Leeuwarden.
           </p>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-headline text-white mb-6 drop-shadow-lg">
-            Restaurant Gojo
-          </h1>
-          <div className="w-24 h-px bg-gold mx-auto mb-8 shadow-sm"></div>
-          <p className="text-lg md:text-xl text-off-white font-body italic mb-10 max-w-2xl mx-auto drop-shadow-md">
-            Ontdek de authentieke smaken, geuren en tradities van de Ethiopische keuken in het hart van Leeuwarden.
+        </div>
+
+        {/* Desktop Bottom-Left Body Text (Absolute position) */}
+        <div className="hidden md:block absolute bottom-12 left-12 2xl:left-24 z-20 max-w-[280px]">
+          <p className="font-body text-[14px] font-light leading-[1.6] text-white/90">
+            Bij Gojo is elk gerecht een eerbetoon aan eeuwenoude tradities. We brengen de warmte van Ethiopische gastvrijheid, de rijkdom van authentieke smaken en de ziel van een thuis samen, midden in Leeuwarden.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-            <Link href="#reserveren" className="btn-primary">
-              Tafel Reserveren
-            </Link>
-            <Link href="#menu" className="btn-outline-white">
-              Bekijk Menu
-            </Link>
+        </div>
+
+        {/* Floating Google Review Badge (Amrit Palace Style) */}
+        <div className="hidden lg:flex absolute bottom-0 right-0 z-20 bg-[#e3dcc8] shadow-2xl flex-col min-w-[340px] transform md:-translate-y-12 md:-translate-x-12 rounded-sm border border-black/5">
+          <div className="flex justify-between items-center w-full px-8 py-5">
+            <div className="flex gap-1.5 text-[#dca255] text-2xl tracking-tight">
+              ★★★★★
+            </div>
+            <Image src="/google.svg" alt="Google" width={24} height={24} />
+          </div>
+          <div className="w-full h-[1px] bg-black/10"></div>
+          <div className="flex justify-between items-end px-8 py-6 w-full">
+            <div className="font-body text-6xl leading-[0.8] text-[#2a2a2a] flex items-start tracking-tighter">
+              4.9<span className="text-3xl text-[#2a2a2a] ml-0.5" style={{ marginTop: '0.15em' }}>/5</span>
+            </div>
+            <div className="text-right font-body leading-tight mb-0.5">
+              <div className="font-extrabold text-[15px] tracking-wide text-[#2a2a2a]">Uitstekend</div>
+              <div className="text-[14px] text-[#2a2a2a]/75 mt-1">Gebaseerd op 138 reviews</div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Philosophy Section: "Always Home..." */}
-      <section className="py-24 bg-off-white" id="over-ons">
-        <div className="max-w-6xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-16">
-          <div className="md:w-1/2 relative h-[500px] w-full rounded-tl-[100px] rounded-br-[100px] overflow-hidden shadow-2xl">
-            <Image 
-              src="https://images.unsplash.com/photo-1544025162-476ea964f482?q=80&w=2000&auto=format&fit=crop" 
-              alt="Koffieceremonie Ethiopië" 
-              fill
-              className="object-cover"
-            />
-          </div>
-          <div className="md:w-1/2 text-center md:text-left">
-            <span className="section-label">Onze Filosofie</span>
-            <h2 className="section-title mb-6">Altijd Thuis,<br/>Altijd Gojo</h2>
-            <div className="divider-gold mx-auto md:mx-0"></div>
-            <p className="font-body text-text/80 text-lg leading-relaxed mb-6">
-              Gojo betekent "Hut" of "Thuis" in het Amhaars. Bij ons draait alles om samen eten, delen en genieten zoals in Ethiopië gebruikelijk is. De traditionele injera vormt letterlijk en figuurlijk de basis van de maaltijd — we eten samen van één grote schaal, met onze handen.
-            </p>
-            <p className="font-body text-text/80 leading-relaxed mb-8">
-              Ervaar niet alleen de rijke kruiden en stoofpotten, maar ook onze unieke Ethiopische koffieceremonie, een teken van respect en vriendschap in onze cultuur.
-            </p>
-          </div>
-        </div>
-      </section>
+      {/* 2. Framed Video Section */}
+      <ExpandVideoScroll id="over-ons">
+          <video 
+            autoPlay 
+            loop 
+            muted 
+            playsInline 
+            className="absolute top-0 left-0 w-full h-full object-cover z-0 pointer-events-none"
+          >
+            <source src="/2nd%20HERO.mp4" type="video/mp4" />
+          </video>
+          
+          {/* Subtle base overlay and Left-bias Gradient for Text Readability */}
+          <div className="absolute inset-0 bg-black/20 z-10 pointer-events-none"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent z-10 pointer-events-none"></div>
 
-      {/* 3. Menu Section */}
-      <section className="py-24 bg-background" id="menu">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          <span className="section-label">Onze Specialiteiten</span>
-          <h2 className="section-title mb-6">Ethiopisch Menu</h2>
-          <div className="w-16 h-px bg-gold mx-auto mb-16"></div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12 text-left">
-            {/* Menu Item 1 */}
-            <div>
-              <div className="flex justify-between items-baseline mb-2 border-b border-gray-200 pb-2">
-                <h4 className="font-headline text-2xl text-deep-red">Doro Wat</h4>
-                <span className="font-body text-gold font-bold">€ 19.50</span>
-              </div>
-              <p className="font-body text-text/70">
-                De beroemdste Ethiopische stoofpot. Kip gestoofd in een rijke berbere-saus, geserveerd met een hardgekookt ei en huisgemaakte kaas op een verse injera.
-              </p>
-            </div>
-
-            {/* Menu Item 2 */}
-            <div>
-              <div className="flex justify-between items-baseline mb-2 border-b border-gray-200 pb-2">
-                <h4 className="font-headline text-2xl text-deep-red">Special Beyaynetu</h4>
-                <span className="font-body text-gold font-bold">€ 22.00</span>
-              </div>
-              <p className="font-body text-text/70">
-                De ultieme proeverij! Een kleurrijke mix van verschillende vegetarische, veganistische gerechten en gekruide linzen, prachtig gepresenteerd op injera.
-              </p>
-            </div>
-
-            {/* Menu Item 3 */}
-            <div>
-              <div className="flex justify-between items-baseline mb-2 border-b border-gray-200 pb-2">
-                <h4 className="font-headline text-2xl text-deep-red">Kitfo</h4>
-                <span className="font-body text-gold font-bold">€ 21.00</span>
-              </div>
-              <p className="font-body text-text/70">
-                Fijngehakt mager rundvlees gemarineerd in mitmita (een hete kruidenmix) en geklaarde boter. Kan rauw of licht gebakken geserveerd worden.
-              </p>
-            </div>
-
-            {/* Menu Item 4 */}
-            <div>
-              <div className="flex justify-between items-baseline mb-2 border-b border-gray-200 pb-2">
-                <h4 className="font-headline text-2xl text-deep-red">Tibs</h4>
-                <span className="font-body text-gold font-bold">€ 20.50</span>
-              </div>
-              <p className="font-body text-text/70">
-                Malse stukjes lams- of rundvlees, gebakken met rozemarijn, uien, jalapeño pepers en traditionele kruiden.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-16 text-center">
-            <p className="font-body italic text-text/60 mb-6 font-medium">Alle gerechten worden standaard geserveerd met injera.</p>
-            <Link href="/menu" className="btn-outline">Volledige Kaart Zien</Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Customer Reviews Section */}
-      <section className="py-24 bg-deep-red text-white">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <div className="flex items-center justify-center gap-2 mb-3">
-            <span className="text-gold text-2xl">★</span>
-            <span className="font-headline text-xl text-white">4,9 / 5.0</span>
-            <span className="text-off-white/80 text-sm font-body">(138 Google Reviews)</span>
-          </div>
-          <h2 className="font-headline text-4xl md:text-5xl text-white mb-6">Wat Gasten Over Ons Zeggen</h2>
-          <div className="w-16 h-px bg-gold mx-auto mb-16"></div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            {googleReviews.map((review, idx) => (
-              <div key={idx} className="p-8 bg-black/20 rounded-lg border border-gold/10 hover:border-gold/40 transition-colors">
-                <div className="flex text-gold mb-4 text-sm">
-                  {Array(review.rating).fill('★').join('')}
-                </div>
-                <p className="font-body text-off-white italic mb-6 leading-relaxed">
-                  "{review.text}"
+          {/* Text Content Overlay */}
+          <div className="absolute inset-0 z-20 pointer-events-none">
+            <div className="sticky top-[12vh] md:top-[16vh] flex flex-col justify-start items-start p-6 md:p-8 lg:p-12">
+              <div className="max-w-lg transform transition-transform duration-1000 group-hover:-translate-y-2">
+                <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-headline text-[#FFF6E5] mb-4 tracking-[-0.01em] leading-[1.05] drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]">
+                  DE ZIEL VAN<br/>ETHIOPISCH ETEN
+                </h2>
+                <p className="font-body text-[#FFF6E5]/90 text-xs md:text-sm leading-relaxed drop-shadow-md max-w-sm mb-6">
+                  Van eeuwenoude tradities tot authentieke smaken,<br className="hidden md:block" />
+                  elk gerecht vertelt een verhaal.
                 </p>
-                <div className="flex items-center gap-3 mt-auto">
-                  <div className="w-10 h-10 bg-gold rounded-full flex items-center justify-center text-deep-red font-bold font-headline">
-                    {review.name.charAt(0)}
-                  </div>
-                  <span className="font-body font-medium text-white">{review.name}</span>
-                </div>
+                <Link 
+                  href="/over-ons" 
+                  className="pointer-events-auto inline-block border-[1px] border-[#FFF6E5]/50 text-[#FFF6E5] hover:bg-[#FFF6E5] hover:text-black hover:border-[#FFF6E5] transition-all duration-500 px-8 py-2.5 font-body text-[10px] uppercase tracking-widest"
+                >
+                  Over Ons
+                </Link>
               </div>
-            ))}
+            </div>
           </div>
+      </ExpandVideoScroll>
+
+      {/* 3. Menu Section - Editorial Split Layout */}
+      <section className="grid lg:grid-cols-2 min-h-screen" id="menu">
+
+        {/* Left Column - Menu Items */}
+        <div className="bg-deep-red p-10 md:p-16 lg:p-20 flex flex-col justify-between border-[16px] md:border-[24px] lg:border-[32px] border-foreground relative shadow-2xl">
+          <div className="w-full max-w-xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-headline text-off-white mb-12 tracking-[-0.01em]">
+              ETHIOPISCHE<br />KLASSIEKERS
+            </h2>
+
+            <div className="flex flex-col gap-8 text-off-white">
+              {/* Menu Item 1 */}
+              <div className="border-b border-off-white/20 pb-5">
+                <div className="flex justify-between items-baseline mb-3">
+                  <h3 className="text-xl font-headline">Doro Wot (1 p.)</h3>
+                  <span className="font-body font-medium text-gold">€ 17</span>
+                </div>
+                <p className="text-sm font-body text-off-white/80 leading-relaxed">
+                  Kip met een hardgekookt ei in pittige rode saus. Voor 2 personen (met chekla dest) – € 30.
+                </p>
+              </div>
+
+              {/* Menu Item 2 */}
+              <div className="border-b border-off-white/20 pb-5">
+                <div className="flex justify-between items-baseline mb-3">
+                  <h3 className="text-xl font-headline">Kitfo – Special</h3>
+                  <span className="font-body font-medium text-gold">€ 25</span>
+                </div>
+                <p className="text-sm font-body text-off-white/80 leading-relaxed">
+                  Pittig gekruid runder tartaar met gomen (gekruide boerenkool) en ayeb (cottage cheese).
+                </p>
+              </div>
+
+              {/* Menu Item 3 */}
+              <div className="border-b border-off-white/20 pb-5">
+                <div className="flex justify-between items-baseline mb-3">
+                  <h3 className="text-xl font-headline">Atekelt Beyayentu</h3>
+                  <span className="font-body font-medium text-gold">€ 23</span>
+                </div>
+                <p className="text-sm font-body text-off-white/80 leading-relaxed">
+                  Aardappel stoofpot, mild of spicy. Mix van verschillende vegetarische gerechten.
+                </p>
+              </div>
+
+              {/* Menu Item 4 */}
+              <div className="border-b border-off-white/20 pb-5">
+                <div className="flex justify-between items-baseline mb-3">
+                  <h3 className="text-xl font-headline">Tibs (wit/rood)</h3>
+                  <span className="font-body font-medium text-gold">€ 17</span>
+                </div>
+                <p className="text-sm font-body text-off-white/80 leading-relaxed">
+                  Gemarineerd rund of lamsvlees in milde of pittige saus, geserveerd op verse injera.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="w-full max-w-xl mx-auto pt-16">
+            <Link
+              href="/menu"
+              className="w-full block text-center bg-off-white text-deep-red hover:bg-gold hover:text-white transition-colors duration-300 py-4 font-body uppercase tracking-[0.2em] text-xs font-semibold"
+            >
+              Volledige Kaart Zien
+            </Link>
+          </div>
+        </div>
+
+        {/* Right Column */}
+        <div className="flex flex-col h-full bg-off-white relative">
+          {/* Top Text Block */}
+          <div className="relative px-8 py-10 md:px-12 md:py-12 lg:px-16 lg:py-12 w-full max-w-lg mx-auto flex-shrink-0">
+            {/* Delicate Inner Decorative Boundary */}
+            <div className="absolute inset-4 md:inset-6 border-[1px] border-deep-red/15 pointer-events-none"></div>
+            <h2 className="relative z-10 text-4xl md:text-[2.75rem] font-headline text-deep-red mb-4 tracking-[-0.01em] leading-[1.1]">
+              KLASSIEKE WORTELS.<br />DIEPE SMAKEN.
+            </h2>
+            <p className="font-body text-sm text-text/80 leading-relaxed mb-8">
+              Elk gerecht op ons menu weerspiegelt generaties van traditie, recepten doorgegeven van moeder op dochter, verfijnd door liefde en trots geserveerd op injera. Van de intense warmte van doro wat tot de zachte diepte van misir. Onze gerechten eren het erfgoed van Ethiopië en verwelkomen elke gast als familie.
+            </p>
+            <Link
+              href="/reserveren"
+              className="inline-block bg-[#1a1a1a] text-white px-8 py-4 font-body text-xs uppercase tracking-[0.2em] hover:bg-gold transition-colors duration-300"
+            >
+              Reserveer een Tafel
+            </Link>
+          </div>
+
+          {/* Bottom Image Component */}
+          <ParallaxImage 
+            src="/menu-placeholder.jpg" 
+            alt="Ethiopische gerechten" 
+            className="flex-grow min-h-[400px] lg:min-h-[auto] w-full border-t border-background/20 bg-[#e3ddd3]"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            offset={8} // Subtle parallax (8%)
+          />
         </div>
       </section>
 
       {/* 4.5 Visual Reviews / Impressions */}
-      <section className="py-24 bg-foreground overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 text-center mb-16">
-          <span className="text-gold text-xs tracking-[4px] uppercase font-body font-medium mb-3">Sfeerimpressies</span>
-          <h2 className="font-headline text-4xl text-white mb-6">In Beeld</h2>
+      <section className="py-12 md:py-16 bg-foreground overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 text-center mb-8">
+          <span className="text-gold text-xs tracking-[4px] uppercase font-body font-medium mb-3">BELEEF GOJO</span>
+          <AnimatedText text="JOUW THUIS" el="h2" className="font-headline text-4xl text-white mb-6" />
           <div className="w-16 h-px bg-gold mx-auto"></div>
         </div>
 
-        <style>{`.hide-scrollbar::-webkit-scrollbar { display: none; }`}</style>
-        <div className="flex overflow-x-auto gap-6 px-6 pb-8 snap-x snap-mandatory flex-nowrap hide-scrollbar" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-          {visualReviews.map((img, idx) => (
-            <div key={idx} className="relative min-w-[300px] h-[350px] md:min-w-[400px] md:h-[450px] rounded-lg overflow-hidden shadow-2xl snap-center flex-shrink-0 transition-transform hover:-translate-y-2 duration-300">
-              <Image 
-                src={`/reviews/${img}`} 
-                alt={`Gojo Sfeer ${idx + 1}`} 
-                fill
-                className="object-cover"
-              />
-            </div>
-          ))}
+        <ImageSlider />
+      </section>
+
+      {/* 4.6 Three-Column Feature Section */}
+      <FeatureSlider />
+
+
+      {/* 6. Google Reviews Section */}
+      <section className="pt-24 pb-16 bg-background overflow-hidden relative z-10 w-full">
+        <div className="max-w-6xl mx-auto px-6 text-center mb-0 relative z-20">
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <span className="text-gold text-2xl">★</span>
+            <span className="font-headline text-xl text-deep-red">4,9 / 5.0</span>
+            <span className="text-text/60 text-sm font-body">(138 Google Reviews)</span>
+          </div>
+          <AnimatedText text="WOORDEN VAN ONZE GASTEN" el="h2" className="font-headline text-4xl md:text-5xl text-deep-red mb-6" />
+          <div className="w-16 h-px bg-gold mx-auto mb-12"></div>
+        </div>
+        <div className="w-full relative z-0">
+          <ReviewsMarquee />
         </div>
       </section>
 
@@ -205,7 +259,7 @@ export default function Home() {
       <section className="py-24 bg-off-white" id="reserveren">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 lg:gap-12 text-center">
-            
+
             <div className="flex flex-col items-center p-10 bg-white rounded-lg shadow-sm">
               <span className="section-label">Openingstijden</span>
               <h3 className="text-2xl font-headline text-deep-red mb-4">Wanneer open?</h3>
